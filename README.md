@@ -1,31 +1,47 @@
-# LocalPro — Business Website Template
+# LocalPro — Local Services Website
 
-A responsive Arabic-first (RTL) / French (LTR) small-business website template for local trades and service providers.
+A responsive Arabic-first (RTL) / French (LTR) website concept for local trades and service providers, built as a portfolio project.
 
-## Included
-- Responsive landing page with services, about, portfolio, FAQ and contact sections.
-- Arabic/French interface toggle for the main navigation and key content.
-- Quote-request form with required-field validation.
-- Demo admin area: search requests, filter by status, update status and export CSV.
-- Business settings: name, phone, email, city, brand colour and service list.
-- No paid APIs, external libraries or build step.
+**Live demo:** https://lagobir6.github.io/LocalPro/  
+**Repository:** https://github.com/Lagobir6/LocalPro
+
+## Features
+
+- Responsive landing page with six service categories, service search, gallery, FAQ and contact section.
+- Arabic/French language toggle.
+- Direct phone and WhatsApp contact links.
+- Customer request form connected to Supabase.
+- Supabase-backed admin sign-in, request listing, search, status filtering and status updates.
+- Row Level Security (RLS) policies restrict customer-request reads and updates to authorised admin users.
+- Business display settings are stored in the browser on the current device.
+
+## Technology
+
+- HTML, CSS and vanilla JavaScript.
+- Supabase Auth and PostgreSQL.
+- GitHub Pages deployment through GitHub Actions.
+
+## Important notes and current limitations
+
+- This is a portfolio/demo project, not a claim that LocalPro is an established service company.
+- The photographs are illustrative stock images from Unsplash. They are not proof of completed client work.
+- The public request form has database validation and RLS-backed insert permissions, but CAPTCHA and additional rate limiting still need to be added before a high-traffic public launch.
+- Business settings are stored in the visitor's browser and are not yet shared across devices.
+- Replace sample contact details and business information with the actual business owner's authorised details before using this as a client deployment.
+- Review privacy notice, data retention and consent wording for the laws and location where the site will operate.
 
 ## Run locally
-Open `index.html` in a modern browser. For local development, you may also use VS Code Live Server.
 
-## Important demo limitations
-This version is a front-end demonstration. Form submissions, settings and requests are stored in the browser's LocalStorage on the current device only. They are not sent to an owner, shared across devices, or backed up to a server. The admin area is not protected by authentication and must not be treated as a production CRM. Do not enter real customer personal data until a secure backend, access control, privacy notice and retention policy are implemented.
+Open `index.html` in a modern browser. The hosted version uses the configured Supabase project. Do not put Supabase secret/service-role keys in front-end code; only the publishable key belongs in the browser.
 
-The testimonials, project examples, statistics and sample contact details are placeholders. Replace them with verified business information before commercial use.
+## Deployment
 
-## Customise
-1. Open `index.html`.
-2. Use the Admin section to change the business name, contact details, city, brand colour and services.
-3. Replace the demo portfolio and testimonial content with real, authorised material.
-4. For a production deployment, connect a secure backend and implement authentication, validation, spam protection and privacy controls.
+The project is published with GitHub Pages. Pushing changes to the `main` branch triggers the GitHub Actions deployment workflow.
 
-## Publish with GitHub Pages
-In the repository settings, open **Pages**, choose **Deploy from a branch**, select `main` and the root folder, then save. GitHub Pages publishes the static front end only; it does not add a database or server-side form handling.
+## Before production use
 
-## Licence
-Add a licence appropriate to your intended use before distributing this template.
+1. Add CAPTCHA with server-side verification and rate limiting.
+2. Complete an end-to-end admin test: sign in, view a request and change its status.
+3. Replace illustrative images and sample contact details with approved client assets and information.
+4. Review privacy, consent, retention and security settings.
+5. Add an appropriate licence before redistribution.
